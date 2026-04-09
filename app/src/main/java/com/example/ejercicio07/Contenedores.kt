@@ -56,6 +56,30 @@ fun MainScreen() {
             FlowRowExample()
             Spacer(modifier = Modifier.height(24.dp))
             FlowColumnExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            AlertDialogExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            CardExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            CheckboxExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            FloatingActionButtonExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            IconExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            ImageExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            ProgressBarExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            RadioButtonExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            SliderExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            SpacerExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            SwitchExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            TopAppBarExample()
 
         }
     }
@@ -213,6 +237,176 @@ fun FlowColumnExample(modifier: Modifier = Modifier) {
             listOf("Item A","Item B","Item C","Item D","Item E").forEach {
                 SuggestionChip(onClick = {}, label = { Text(it) })
             }
+        }
+    }
+}
+// ── CONTROLES 1 ───────────────────────────────────────────
+
+@Composable
+fun AlertDialogExample(modifier: Modifier = Modifier) {
+    var show by remember { mutableStateOf(false) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("AlertDialog Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(onClick = { show = true }) { Text("Abrir Dialog") }
+        if (show) {
+            AlertDialog(
+                onDismissRequest = { show = false },
+                title = { Text("¿Confirmar?") },
+                text = { Text("Esta acción no se puede deshacer.") },
+                confirmButton = { TextButton(onClick = { show = false }) { Text("Aceptar") } },
+                dismissButton = { TextButton(onClick = { show = false }) { Text("Cancelar") } }
+            )
+        }
+    }
+}
+
+@Composable
+fun CardExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Card Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Título de la Card", style = MaterialTheme.typography.titleMedium)
+                Text("Contenido de la card con descripción.", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@Composable
+fun CheckboxExample(modifier: Modifier = Modifier) {
+    var checked by remember { mutableStateOf(false) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Checkbox Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = checked, onCheckedChange = { checked = it })
+            Text(if (checked) "Marcado ✅" else "Sin marcar")
+        }
+    }
+}
+
+@Composable
+fun FloatingActionButtonExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("FloatingActionButton Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        FloatingActionButton(onClick = {}) {
+            Icon(Icons.Default.Add, contentDescription = "Agregar")
+        }
+    }
+}
+
+@Composable
+fun IconExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Icon Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(Icons.Default.Home, contentDescription = "Home", tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Default.Favorite, contentDescription = "Fav", tint = Color.Red)
+            Icon(Icons.Default.Settings, contentDescription = "Settings")
+        }
+    }
+}
+
+@Composable
+fun ImageExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Image Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Image(
+            painter = painterResource(id = R.drawable.toro),
+            contentDescription = "Toro",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(180.dp)
+                .clip(RoundedCornerShape(16.dp)),
+            contentScale = ContentScale.Crop
+        )
+    }
+}
+
+@Composable
+fun ProgressBarExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("ProgressBar Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), progress = { 0.7f })
+        Spacer(modifier = Modifier.height(12.dp))
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun RadioButtonExample(modifier: Modifier = Modifier) {
+    var selected by remember { mutableStateOf("Opción A") }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("RadioButton Example", style = MaterialTheme.typography.headlineSmall)
+        listOf("Opción A", "Opción B", "Opción C").forEach { option ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = selected == option, onClick = { selected = option })
+                Text(option)
+            }
+        }
+    }
+}
+
+@Composable
+fun SliderExample(modifier: Modifier = Modifier) {
+    var value by remember { mutableStateOf(0.5f) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Slider Example", style = MaterialTheme.typography.headlineSmall)
+        Slider(value = value, onValueChange = { value = it }, modifier = Modifier.fillMaxWidth())
+        Text("Valor: ${"%.2f".format(value)}", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+fun SpacerExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Spacer Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Surface(color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.fillMaxWidth().height(20.dp), shape = RoundedCornerShape(4.dp)) {}
+        Spacer(modifier = Modifier.height(32.dp))
+        Surface(color = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.fillMaxWidth().height(20.dp), shape = RoundedCornerShape(4.dp)) {}
+        Text("↑ Spacer de 32.dp entre las barras", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+fun SwitchExample(modifier: Modifier = Modifier) {
+    var checked by remember { mutableStateOf(false) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Switch Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Switch(checked = checked, onCheckedChange = { checked = it })
+            Text(if (checked) "Activado" else "Desactivado")
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TopAppBarExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("TopAppBar Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Surface(shape = RoundedCornerShape(12.dp), tonalElevation = 4.dp) {
+            TopAppBar(
+                title = { Text("Mi App") },
+                navigationIcon = { IconButton(onClick = {}) {
+                    Icon(Icons.Default.Menu, contentDescription = null) } },
+                actions = { IconButton(onClick = {}) {
+                    Icon(Icons.Default.Search, contentDescription = null) } }
+            )
         }
     }
 }
