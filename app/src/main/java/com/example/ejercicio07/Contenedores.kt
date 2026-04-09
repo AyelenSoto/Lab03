@@ -80,6 +80,28 @@ fun MainScreen() {
             SwitchExample()
             Spacer(modifier = Modifier.height(24.dp))
             TopAppBarExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            BottomNavigationExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            DialogExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            DividerExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            DropDownMenuExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            LazyVerticalGridExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            NavigationRailExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            OutlinedTextFieldExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            PagerExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            SnackbarExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            TabRowExample()
+            Spacer(modifier = Modifier.height(24.dp))
+            TooltipExample()
 
         }
     }
@@ -407,6 +429,204 @@ fun TopAppBarExample(modifier: Modifier = Modifier) {
                 actions = { IconButton(onClick = {}) {
                     Icon(Icons.Default.Search, contentDescription = null) } }
             )
+        }
+    }
+}
+// ── CONTROLES 2 ───────────────────────────────────────────
+
+@Composable
+fun BottomNavigationExample(modifier: Modifier = Modifier) {
+    var selected by remember { mutableStateOf(0) }
+    val items = listOf("Home" to Icons.Default.Home, "Fav" to Icons.Default.Favorite,
+        "Config" to Icons.Default.Settings)
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("BottomNavigation Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 4.dp) {
+            NavigationBar {
+                items.forEachIndexed { index, (label, icon) ->
+                    NavigationBarItem(
+                        selected = selected == index,
+                        onClick = { selected = index },
+                        icon = { Icon(icon, contentDescription = label) },
+                        label = { Text(label) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DialogExample(modifier: Modifier = Modifier) {
+    var show by remember { mutableStateOf(false) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Dialog Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(onClick = { show = true }) { Text("Abrir Dialog simple") }
+        if (show) {
+            Dialog(onDismissRequest = { show = false }) {
+                Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 8.dp) {
+                    Column(modifier = Modifier.padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("Dialog", style = MaterialTheme.typography.titleLarge)
+                        Text("Soy un Dialog básico de Compose.")
+                        Button(onClick = { show = false }, modifier = Modifier.align(Alignment.End)) {
+                            Text("Cerrar") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DividerExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Divider Example", style = MaterialTheme.typography.headlineSmall)
+        Text("Elemento arriba", style = MaterialTheme.typography.bodyMedium)
+        HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
+        Text("Elemento abajo", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+fun DropDownMenuExample(modifier: Modifier = Modifier) {
+    var expanded by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf("Seleccionar") }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("DropDownMenu Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Box {
+            Button(onClick = { expanded = true }) { Text(selected) }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                listOf("Opción 1", "Opción 2", "Opción 3").forEach { option ->
+                    DropdownMenuItem(text = { Text(option) }, onClick = {
+                        selected = option; expanded = false })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun LazyVerticalGridExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("LazyVerticalGrid Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        LazyVerticalGrid(columns = GridCells.Fixed(4),
+            modifier = Modifier.fillMaxWidth().height(100.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(8) { i ->
+                Surface(shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer) {
+                    Box(modifier = Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
+                        Text("$i", style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun NavigationRailExample(modifier: Modifier = Modifier) {
+    var selected by remember { mutableStateOf(0) }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("NavigationRail Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 4.dp) {
+            NavigationRail {
+                listOf("Home" to Icons.Default.Home, "Fav" to Icons.Default.Favorite,
+                    "Config" to Icons.Default.Settings).forEachIndexed { index, (label, icon) ->
+                    NavigationRailItem(selected = selected == index, onClick = { selected = index },
+                        icon = { Icon(icon, contentDescription = label) }, label = { Text(label) })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun OutlinedTextFieldExample(modifier: Modifier = Modifier) {
+    var text by remember { mutableStateOf("") }
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("OutlinedTextField Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(value = text, onValueChange = { text = it },
+            label = { Text("Escribe algo") }, modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp))
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun PagerExample(modifier: Modifier = Modifier) {
+    val pagerState = rememberPagerState(pageCount = { 3 })
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Pager Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxWidth().height(100.dp)) { page ->
+            Card(modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                    Text("Página $page", style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SnackbarExample(modifier: Modifier = Modifier) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Snackbar Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(onClick = { scope.launch { snackbarHostState.showSnackbar("¡Hola desde Snackbar!") } }) {
+            Text("Mostrar Snackbar")
+        }
+        SnackbarHost(hostState = snackbarHostState)
+    }
+}
+
+@Composable
+fun TabRowExample(modifier: Modifier = Modifier) {
+    var selectedTab by remember { mutableStateOf(0) }
+    val tabs = listOf("Tab 1", "Tab 2", "Tab 3")
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("TabRow Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        TabRow(selectedTabIndex = selectedTab) {
+            tabs.forEachIndexed { index, title ->
+                Tab(selected = selectedTab == index, onClick = { selectedTab = index },
+                    text = { Text(title) })
+            }
+        }
+        Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+            Text("Contenido de ${tabs[selectedTab]}")
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TooltipExample(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.padding(horizontal = 16.dp)) {
+        Text("Tooltip Example", style = MaterialTheme.typography.headlineSmall)
+        Spacer(modifier = Modifier.height(8.dp))
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+            tooltip = { PlainTooltip { Text("Soy un Tooltip") } },
+            state = rememberTooltipState()
+        ) {
+            IconButton(onClick = {}) {
+                Icon(Icons.Default.Info, contentDescription = "Info")
+            }
         }
     }
 }
